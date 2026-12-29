@@ -266,7 +266,7 @@ const GRADES = [
 const THICKNESS_DATA = {
   6: {
     image: "images/ply-6mm.jpg",
-    plies: "5 LAYERS",
+    plies: "CALIBRATED CROSS-GRAIN",
     value: "6.0 MM",
     badge: "Backing & Finishing",
     title: "6 mm — Backs & Drawer Bottoms",
@@ -276,7 +276,7 @@ const THICKNESS_DATA = {
   },
   9: {
     image: "images/ply-9mm.jpg",
-    plies: "7 LAYERS",
+    plies: "CALIBRATED CROSS-GRAIN",
     value: "9.0 MM",
     badge: "Light Structural",
     title: "9 mm — Partitions & Panels",
@@ -286,7 +286,7 @@ const THICKNESS_DATA = {
   },
   12: {
     image: "images/ply-12mm.jpg",
-    plies: "9 LAYERS",
+    plies: "CALIBRATED CROSS-GRAIN",
     value: "12.0 MM",
     badge: "Interior Millwork",
     title: "12 mm — Shelves & Drawer Sides",
@@ -296,7 +296,7 @@ const THICKNESS_DATA = {
   },
   18: {
     image: "images/ply-18mm.jpg",
-    plies: "11–13 LAYERS",
+    plies: "CALIBRATED CROSS-GRAIN",
     value: "18.0 MM",
     badge: "Most Used Interior Grade",
     title: "18 mm — Wardrobes & Kitchens",
@@ -306,7 +306,7 @@ const THICKNESS_DATA = {
   },
   25: {
     image: "images/ply-25mm.jpg",
-    plies: "15–17 LAYERS",
+    plies: "HIGH-DENSITY CORE",
     value: "25.0 MM",
     badge: "Heavy-Duty Commercial",
     title: "25 mm — Tabletops & Counters",
