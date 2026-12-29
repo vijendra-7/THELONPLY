@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f4ef" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="THELON PLY" />
+  <link rel="manifest" href="manifest.json" />
+  <title>THELON PLY™ — Architectural Plywood &amp; Quiet Living</title>
+  <meta name="description" content="THELON PLY™ crafts IS:710 architectural plywood engineered for warm modern furniture, kitchens, wardrobes, and commercial interiors. Palanpur, Gujarat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="THELON PLY Home">
+        <svg class="brand-mark" width="20" height="16" viewBox="0 0 20 16" aria-hidden="true">
+          <rect x="0" y="1.5" width="20" height="2" fill="currentColor" />
+          <rect x="0" y="7" width="15" height="2" fill="#B89062" />
+          <rect x="0" y="12.5" width="20" height="2" fill="currentColor" />
+        </svg>
+        <span class="brand-wordmark">THELON PLY<sup>™</sup></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#grades">Grades</a>
+        <a href="#thickness">Thickness</a>
+        <a href="#quality">Quality</a>
+        <a href="#collection">Collection</a>
+        <a href="#journal">Journal</a>
+        <a href="#showroom">Showroom</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="text-action icon-action" id="searchToggleBtn" type="button" aria-expanded="false" aria-controls="searchPanel" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+        </button>
+        <button class="text-action bag-trigger" id="bagToggleBtn" type="button" aria-label="Open bag and quote list">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="bag-count-badge" id="bagCount" hidden>0</span>
+        </button>
+        <button class="menu-toggle" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Panel -->
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="container search-inner">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search chairs, stools, tables, finishes..."
+          autocomplete="off"
+          aria-label="Search collection"
+        />
+        <button class="icon-close-btn" id="searchCloseBtn" type="button" aria-label="Close search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#grades">Plywood Grades</a>
+      <a href="#thickness">Thickness Guide</a>
+      <a href="#quality">Quality &amp; Lab Proof</a>
+      <a href="#collection">Collection</a>
+      <a href="#journal">Journal</a>
+      <a href="#samples">Request Samples</a>
+      <a href="#showroom">Showroom</a>
+    </div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Editorial Sliding Hero Carousel -->
+    <section class="hero-carousel-wrap" id="heroCarouselWrap" aria-roledescription="carousel" aria-label="THELON PLY featured highlights">
+      <div class="hero-carousel" id="heroCarousel">
+        <div class="hero-slides" id="heroSlides"></div>
+
+        <div class="hero-arrows" aria-label="Slide controls">
+          <button type="button" class="hero-arrow" id="heroPrevBtn" aria-label="Previous slide">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="hero-arrow" id="heroNextBtn" aria-label="Next slide">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-mobile-rail-head" id="heroMobHead" aria-live="polite">
+        <span id="heroMobLabel">01 · Foundation</span>
+        <span id="heroMobCount">1 / 4</span>
+      </div>
+      <div class="hero-progress-rail" id="heroProgressRail" role="tablist" aria-label="Select hero slide"></div>
+    </section>
+
+    <!-- 2. Brand Material Philosophy — 3-Photo Editorial Collage -->
+    <section class="section" id="story">
+      <div class="container story-grid reveal">
+        <div class="story-copy">
+          <p class="eyebrow">Material Philosophy</p>
+          <h2>Made for spaces that stay calm for decades.</h2>
+          <p class="body-muted">
+            Every sheet bridges precision engineering hidden inside wardrobes, kitchens, and study walls with the quiet warmth you live beside every day.
+          </p>
+          <a href="#showroom" class="link-underline">Visit Palanpur Showroom →</a>
+        </div>
+
+        <div class="story-collage">
+          <!-- Temporary reuse until fresh story photos are generated / added -->
+          <div class="story-col-left">
+            <figure class="story-figure">
+              <div class="story-frame story-frame-top">
+                <img src="images/ply-25mm.jpg" alt="25 mm layered birch plywood corner detail" loading="lazy" />
+              </div>
+              <figcaption class="story-caption"><span>FIG. 01</span><span>25 mm edge detail</span></figcaption>
+            </figure>
+            <figure class="story-figure">
+              <div class="story-frame story-frame-bottom">
+                <img src="images/journal-3.jpg" alt="Minimalist honey birch plywood kitchen cabinetry" loading="lazy" />
+              </div>
+              <figcaption class="story-caption"><span>FIG. 02</span><span>Birch millwork</span></figcaption>
+            </figure>
+          </div>
+          <div class="story-col-right">
+            <figure class="story-figure">
+              <div class="story-frame story-frame-main">
+                <img src="images/journal-2.jpg" alt="Sunlit limewash living room with curved oak plywood credenza" loading="lazy" />
+              </div>
+              <figcaption class="story-caption"><span>FIG. 03</span><span>Living space</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Four Real THELON PLY™ Grades + Collapsible Comparison Table -->
+    <section class="section section-tinted" id="grades">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Material Tiers</p>
+            <h2>Four signature plywood grades.</h2>
+          </div>
+          <span class="meta-text">Add any grade to your Quote List</span>
+        </div>
+
+        <div class="grades-grid" id="gradesGrid"></div>
+
+        <!-- Collapsible Side-by-Side Grade Comparison (Furniro-inspired) -->
+        <div class="grades-compare-wrap reveal">
+          <div class="grades-compare-bar">
+            <span class="meta-text">Not sure which grade fits your space?</span>
+            <button type="button" class="compare-toggle-btn" id="compareToggleBtn" aria-expanded="false" aria-controls="compareTableWrap">
+              Compare all 4 grades ↓
+            </button>
+          </div>
+          <div class="compare-table-wrap" id="compareTableWrap" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Thickness Guide (Logically follows Grade choice) -->
+    <section class="section section-bordered" id="thickness">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Specification Guide</p>
+            <h2>Which thickness for which space?</h2>
+          </div>
+
+          <div class="mm-tabs" id="mmTabs" role="tablist" aria-label="Select plywood thickness"></div>
+        </div>
+
+        <div class="mm-card reveal">
+          <div class="mm-visual">
+            <img class="mm-photo" id="mmPhoto" src="images/ply-18mm.jpg" alt="18 mm European birch plywood cross-section" />
+            <div class="mm-ruler">
+              <span id="mmPlies">11–13 LAYERS</span>
+              <span id="mmValue">18.0 MM</span>
+            </div>
+          </div>
+
+          <div class="mm-copy">
+            <p class="eyebrow" id="mmBadge">Most Used Interior Grade</p>
+            <h3 id="mmTitle">18 mm — Wardrobes &amp; Kitchens</h3>
+            <p class="body-muted" id="mmDesc"></p>
+
+            <dl class="mm-specs">
+              <div>
+                <dt>Recommended Grade</dt>
+                <dd id="mmRecommended"></dd>
+              </div>
+              <div>
+                <dt>Ideal Spaces</dt>
+                <dd id="mmSpaces"></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Quality & Proof: Monsoon Moisture Comparison + 6 Engineering Pillars -->
+    <section class="section section-tinted" id="quality">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Moisture &amp; Monsoon Integrity</p>
+            <h2>Built to hold steady across every season.</h2>
+          </div>
+          <span class="meta-text">Summer · Monsoon · Winter</span>
+        </div>
+
+        <div class="moisture-showcase reveal">
+          <div class="moisture-photo-wrap">
+            <img src="images/birch-water-proof.jpg" alt="Water droplets beading on sealed honey birch plywood" loading="lazy" />
+            <span class="moisture-photo-tag">BWP · PF 710</span>
+          </div>
+          <div class="moisture-stack" id="moistureGrid"></div>
+        </div>
+
+        <div class="pillars-block reveal">
+          <div class="pillars-head">
+            <p class="eyebrow">Quality Is A Process</p>
+            <h3>Six standards in every sheet.</h3>
+          </div>
+          <div class="pillars-grid" id="pillarsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Brand Mantra Interlude -->
+    <div class="grain-ribbon mantra-band reveal" aria-label="Brand philosophy">
+      <p class="mantra-quote">“Ek baar lagao, saalon tak befikar raho.”</p>
+      <p class="mantra-sub">Built once. Trusted for decades. — THELON PLY™, Palanpur</p>
+    </div>
+
+    <!-- 6. Curated Furniture Inspiration (Temporary preview photography from Vorsen) -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Application Inspiration · Objects</p>
+            <h2>Objects of quiet utility.</h2>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter by category"></div>
+            <span class="catalog-count" id="catalogCount" aria-live="polite">12 objects</span>
+            <label class="sort-wrap">
+              <span class="sr-only">Sort products</span>
+              <select id="sortSelect" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="search-summary" id="searchSummary" hidden></p>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Editorial Journal -->
+    <section class="section section-tinted" id="journal">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Journal</p>
+            <h2>Notes on material &amp; living.</h2>
+          </div>
+          <span class="meta-text">Essays &amp; guides</span>
+        </div>
+
+        <div class="journal-grid" id="journalGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. Two-Column Sample & Project Inquiry Form (Furniro-inspired) -->
+    <section class="section section-bordered" id="samples">
+      <div class="container sample-inner reveal">
+        <div class="sample-copy">
+          <p class="eyebrow">Samples &amp; Project Quotes</p>
+          <h2>Plan your next interior with us.</h2>
+          <p class="body-muted">
+            Request sample strips of Agni, Club Pro, Signature, and Architect plywood—or send project requirements directly to our Palanpur showroom.
+          </p>
+          <p class="sample-phone">Direct line: <a href="tel:+919898413072">+91 98984 13072</a></p>
+        </div>
+
+        <form class="sample-form inquiry-grid" id="sampleForm">
+          <label for="inqName" class="sr-only">Your name</label>
+          <input id="inqName" type="text" placeholder="Your name" required />
+
+          <label for="sampleEmail" class="sr-only">Phone or WhatsApp number</label>
+          <input id="sampleEmail" type="tel" placeholder="Phone / WhatsApp number" required />
+
+          <label for="inqType" class="sr-only">Inquiry type</label>
+          <select id="inqType" class="inquiry-select inquiry-full" aria-label="Inquiry type">
+            <option value="Free Sample Kit">Free Sample Kit (Agni, Club Pro, Signature, Architect)</option>
+            <option value="Home Interior Project">Home Interior Project Quote</option>
+            <option value="Architect / Trade Bulk Order">Architect / Trade Bulk Order</option>
+            <option value="Showroom Visit">Book Palanpur Showroom Visit</option>
+          </select>
+
+          <div class="inquiry-full inquiry-actions">
+            <button type="submit" class="btn-primary">Send via WhatsApp →</button>
+          </div>
+          <p class="form-note inquiry-full" id="sampleStatus" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Warm Stone Palanpur Showroom Footer -->
+  <footer class="site-footer" id="showroom">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-lockup footer-logo">
+            <svg class="brand-mark" width="20" height="16" viewBox="0 0 20 16" aria-hidden="true">
+              <rect x="0" y="1.5" width="20" height="2" fill="currentColor" />
+              <rect x="0" y="7" width="15" height="2" fill="#A98154" />
+              <rect x="0" y="12.5" width="20" height="2" fill="currentColor" />
+            </svg>
+            <span class="brand-wordmark">THELON PLY<sup>™</sup></span>
+          </div>
+          <p class="footer-desc">
+            Architectural plywood engineered for Indian homes, architects, and interior studios. Batch lab-tested in Palanpur, Gujarat.
+          </p>
+          <a href="https://wa.me/919898413072?text=Hello%20THELON%20PLY%2C%20I%20would%20like%20to%20inquire%20about%20your%20plywood%20grades." target="_blank" rel="noopener noreferrer" class="btn-primary footer-wa-btn">
+            Inquire on WhatsApp
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="#collection">Collection</a>
+          <a href="#grades">Plywood Grades</a>
+          <a href="#thickness">Thickness Guide</a>
+          <a href="#quality">Quality Proof</a>
+          <a href="#journal">Journal</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Palanpur Showroom</h3>
+          <p class="footer-address">
+            G-48-49, Shiv Plaza Complex,<br />
+            Nr Gathaman Patiya,<br />
+            Ahmedabad Highway,<br />
+            Palanpur — 385001, Gujarat
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Direct Contact</h3>
+          <a href="tel:+919898413072">+91 98984 13072</a>
+          <a href="tel:+919274813072">+91 92748 13072</a>
+          <a href="https://instagram.com/thelonply" target="_blank" rel="noopener noreferrer">@thelonply</a>
+          <a href="#samples">Request Sample Kit</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 THELON PLY™. Palanpur, Gujarat.</span>
+        <span>Temporary catalog images referenced from Vorsen for preview only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Bag & Quote List Drawer -->
+  <div class="backdrop" id="bagBackdrop" hidden></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Bag and quote list" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Bag &amp; Quote <span id="drawerCount">(0)</span></h2>
+      <button type="button" class="icon-close-btn" id="bagCloseBtn" aria-label="Close drawer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-note" id="shippingNote">
+      Add furniture pieces or plywood grades to send one combined inquiry.
+    </div>
+
+    <div class="drawer-items" id="bagItems"></div>
+
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Priced items subtotal</span>
+        <strong id="bagSubtotal">₹0</strong>
+      </div>
+      <p class="tax-note">Plywood sheet rates are quoted directly per mm &amp; quantity.</p>
+      <a href="https://wa.me/919898413072" target="_blank" rel="noopener noreferrer" class="btn-primary full-width" id="whatsappOrderBtn">
+        Send Quote via WhatsApp
+      </a>
+      <button type="button" class="link-underline clear-bag-btn" id="clearBagBtn">Clear list</button>
+    </div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-overlay" id="productModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close product view">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-media">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <p class="eyebrow" id="modalCategory"></p>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-price" id="modalPrice"></p>
+        <p class="body-muted" id="modalDesc"></p>
+
+        <div class="modal-swatches-wrap">
+          <span class="finish-label">Finish: <strong id="modalFinish"></strong></span>
+          <div class="product-swatches" id="modalSwatches"></div>
+        </div>
+
+        <dl class="modal-specs">
+          <div>
+            <dt>Suggested Core</dt>
+            <dd id="modalCore"></dd>
+          </div>
+          <div>
+            <dt>Availability</dt>
+            <dd id="modalStock">Ready for inquiry</dd>
+          </div>
+        </dl>
+
+        <button type="button" class="btn-primary full-width" id="modalAddBtn">Add to Bag / Quote</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Journal Reader Modal -->
+  <div class="modal-overlay" id="journalModal" hidden role="dialog" aria-modal="true" aria-labelledby="journalModalTitle">
+    <div class="journal-modal-card">
+      <button type="button" class="modal-close" id="journalCloseBtn" aria-label="Close article">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <p class="eyebrow" id="journalModalMeta"></p>
+      <h2 id="journalModalTitle"></h2>
+      <div class="journal-modal-art" id="journalModalArt"></div>
+      <div class="journal-modal-body" id="journalModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Native-App Bottom Tab Bar (< 768px only) -->
+  <nav class="mobile-tab-bar" id="mobileTabBar" aria-label="Mobile navigation">
+    <a href="#top" class="mob-tab is-active" data-mob-section="top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+      </svg>
+      <span>Home</span>
+      <i class="mob-dot" aria-hidden="true"></i>
+    </a>
+    <a href="#grades" class="mob-tab" data-mob-section="grades">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 3l9 4.5-9 4.5-9-4.5z" />
+        <path d="M3 12l9 4.5 9-4.5" />
+        <path d="M3 16.5L12 21l9-4.5" />
+      </svg>
+      <span>Grades</span>
+      <i class="mob-dot" aria-hidden="true"></i>
+    </a>
+    <a href="#thickness" class="mob-tab" data-mob-section="thickness">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="3" y="7" width="18" height="10" rx="1" />
+        <path d="M7 7v4M11 7v3M15 7v4M19 7v3" />
+      </svg>
+      <span>Guide</span>
+      <i class="mob-dot" aria-hidden="true"></i>
+    </a>
+    <a href="#collection" class="mob-tab" data-mob-section="collection">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </svg>
+      <span>Shop</span>
+      <i class="mob-dot" aria-hidden="true"></i>
+    </a>
+    <button type="button" class="mob-tab mob-bag-tab" id="mobileBagTab" aria-label="Open bag and quote list">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M6 8h12l1 12H5L6 8z" />
+        <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+      </svg>
+      <span class="mob-bag-badge" id="mobileBagBadge" hidden>0</span>
+      <span>Bag</span>
+      <i class="mob-dot" aria-hidden="true"></i>
+    </button>
+  </nav>
+
+  <!-- Desktop Floating WhatsApp Inquiry Button (Hidden on mobile < 768px) -->
+  <a
+    href="https://wa.me/919898413072?text=Hello%20THELON%20PLY%2C%20I%20would%20like%20to%20inquire%20about%20your%20plywood%20grades."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    aria-label="Inquire on WhatsApp"
+    title="WhatsApp · +91 98984 13072"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  </a>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
